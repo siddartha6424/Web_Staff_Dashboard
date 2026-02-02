@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EduBot+ Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>EduBot+</h2>
+</div>
+
+<div class="main">
+
+<!-- SUMMARY -->
+<div class="cards">
+  <div class="card">📢 Notices<br><span id="c_notices">0</span></div>
+  <div class="card">❓ FAQs<br><span id="c_faqs">0</span></div>
+  <div class="card">📝 Assignments<br><span id="c_assignments">0</span></div>
+  <div class="card">🎉 Events<br><span id="c_events">0</span></div>
+</div>
+
+<!-- TEMPLATE USED FOR ALL DROPDOWNS -->
+
+<div class="dropdown">
+<button class="dropbtn" onclick="toggle('faq')">❓ FAQs</button>
+<div id="faq" class="dropcontent">
+<input id="faqQ" placeholder="Question">
+<input id="faqA" placeholder="Answer">
+<input id="faqC" placeholder="Class">
+<button onclick="save('faqs',{q:faqQ.value,a:faqA.value,c:faqC.value},loadFAQs)">Save</button>
+<ul id="faqList"></ul>
+</div>
+</div>
+
+<div class="dropdown">
+<button class="dropbtn" onclick="toggle('notice')">📢 Notices</button>
+<div id="notice" class="dropcontent">
+<input id="noticeT" placeholder="Title">
+<input id="noticeC" placeholder="Class">
+<button onclick="save('notices',{t:noticeT.value,c:noticeC.value},loadNotices)">Save</button>
+<ul id="noticeList"></ul>
+</div>
+</div>
+
+<div class="dropdown">
+<button class="dropbtn" onclick="toggle('fees')">💰 Fees</button>
+<div id="fees" class="dropcontent">
+<input id="feesAmt" placeholder="Amount">
+<input id="feesC" placeholder="Class">
+<button onclick="save('fees',{a:feesAmt.value,c:feesC.value},loadFees)">Save</button>
+<ul id="feesList"></ul>
+</div>
+</div>
+
+<div class="dropdown">
+<button class="dropbtn" onclick="toggle('assign')">📝 Assignments</button>
+<div id="assign" class="dropcontent">
+<input id="asgT" placeholder="Title">
+<input id="asgC" placeholder="Class">
+<button onclick="save('assignments',{t:asgT.value,c:asgC.value},loadAssignments)">Save</button>
+<ul id="asgList"></ul>
+</div>
+</div>
+
+<div class="dropdown">
+<button class="dropbtn" onclick="toggle('events')">🎉 Events</button>
+<div id="events" class="dropcontent">
+<input id="evtT" placeholder="Event Name">
+<input id="evtD" placeholder="Date">
+<button onclick="save('events',{t:evtT.value,d:evtD.value},loadEvents)">Save</button>
+<ul id="evtList"></ul>
+</div>
+</div>
+
+<div class="dropdown">
+<button class="dropbtn" onclick="toggle('clubs')">🏫 Clubs</button>
+<div id="clubs" class="dropcontent">
+<input id="clubN" placeholder="Club Name">
+<button onclick="save('clubs',{n:clubN.value},loadClubs)">Save</button>
+<ul id="clubList"></ul>
+</div>
+</div>
+
+<div class="dropdown">
+<button class="dropbtn" onclick="toggle('timetable')">📅 Timetable</button>
+<div id="timetable" class="dropcontent">
+<input id="ttC" placeholder="Class">
+<input id="ttD" placeholder="Details">
+<button onclick="save('timetable',{c:ttC.value,d:ttD.value},loadTT)">Save</button>
+<ul id="ttList"></ul>
+</div>
+</div>
+
+<div class="dropdown">
+<button class="dropbtn" onclick="toggle('exams')">🧪 Exams</button>
+<div id="exams" class="dropcontent">
+<input id="exT" placeholder="Exam Name">
+<input id="exD" placeholder="Date">
+<button onclick="save('exams',{t:exT.value,d:exD.value},loadExams)">Save</button>
+<ul id="exList"></ul>
+</div>
+</div>
+
+<div class="dropdown">
+<button class="dropbtn" onclick="toggle('results')">📊 Results</button>
+<div id="results" class="dropcontent">
+<input id="resS" placeholder="Student Name">
+<input id="resM" placeholder="Marks">
+<button onclick="save('results',{s:resS.value,m:resM.value},loadResults)">Save</button>
+<ul id="resList"></ul>
+</div>
+</div>
+
+<div class="dropdown">
+<button class="dropbtn" onclick="toggle('db')">🗄 Database Viewer</button>
+<div id="db" class="dropcontent">
+<pre id="dbView"></pre>
+</div>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
